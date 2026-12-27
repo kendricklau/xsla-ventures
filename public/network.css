@@ -1,0 +1,343 @@
+.network-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #000;
+}
+
+.network-form {
+    width: 100%;
+    max-width: 640px;
+}
+
+.network-progress {
+    width: 100%;
+    height: 3px;
+    margin: 0 0 1.75rem;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.network-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #000;
+    transition: width 0.35s ease;
+}
+
+.network-main {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.network-stage {
+    width: 100%;
+    position: relative;
+}
+
+.network-card {
+    width: 100%;
+    animation: network-in 0.38s ease;
+}
+
+.network-card.is-leaving {
+    animation: network-out 0.22s ease forwards;
+}
+
+@keyframes network-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes network-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-card,
+    .network-card.is-leaving,
+    .network-progress-fill {
+        animation: none;
+        transition: none;
+    }
+}
+
+.network-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(0, 0, 0, 0.45);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.85rem;
+}
+
+.network-title {
+    font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+}
+
+.network-copy,
+.network-help {
+    color: rgba(0, 0, 0, 0.68);
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+}
+
+.network-help a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.network-help p {
+    margin: 0 0 0.7rem;
+    font-size: 0.9rem;
+}
+
+.network-help p:last-child {
+    margin-bottom: 0;
+}
+
+.network-required {
+    color: rgba(0, 0, 0, 0.45);
+    font-weight: 400;
+}
+
+.network-input,
+.network-other-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+    background: transparent;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    padding: 0.55rem 0 0.7rem;
+    outline: none;
+    border-radius: 0;
+    -webkit-appearance: none;
+}
+
+.network-input:focus,
+.network-other-input:focus {
+    border-bottom-color: #000;
+}
+
+.network-input::placeholder,
+.network-other-input::placeholder {
+    color: rgba(0, 0, 0, 0.32);
+}
+
+.network-other-input {
+    margin-top: 0.85rem;
+    font-size: 1.05rem;
+}
+
+.network-error {
+    min-height: 1.25rem;
+    margin: 0.7rem 0 0;
+    color: #9b1c1c;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.network-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0.25rem 0 0;
+}
+
+.network-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: #fff;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.network-choice:hover,
+.network-choice.is-active {
+    border-color: #000;
+}
+
+.network-choice.is-selected {
+    border-color: #000;
+    background: #000;
+    color: #fff;
+}
+
+.network-choice-key {
+    flex: 0 0 1.55rem;
+    height: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.network-choice-label {
+    flex: 1;
+}
+
+.network-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.network-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7.5rem;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.network-btn:hover:not(:disabled) {
+    opacity: 0.82;
+}
+
+.network-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.network-btn-secondary {
+    background: transparent;
+    color: #000;
+    min-width: 5.5rem;
+}
+
+.network-btn-secondary:hover:not(:disabled) {
+    background: #000;
+    color: #fff;
+    opacity: 1;
+}
+
+.network-hint {
+    margin: 0.9rem 0 0;
+    color: rgba(0, 0, 0, 0.42);
+    font-size: 0.78rem;
+    font-weight: 300;
+}
+
+.network-hint kbd {
+    font-family: inherit;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.62);
+}
+
+.network-thanks {
+    padding-top: 1.5rem;
+}
+
+.network-thanks .network-title {
+    margin-bottom: 0.9rem;
+}
+
+.network-home-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.network-home-link:hover {
+    opacity: 0.55;
+}
+
+.network-noscript {
+    max-width: 640px;
+    margin: 0 auto 2rem;
+    padding: 0 1.25rem;
+    font-size: 0.9rem;
+}
+
+@media screen and (max-width: 768px) {
+    .network-main {
+        padding: 1rem 1rem 2.5rem;
+    }
+
+    .network-progress {
+        margin-bottom: 1.35rem;
+    }
+
+    .network-input {
+        font-size: 1.15rem;
+    }
+
+    .network-choice {
+        padding: 0.95rem 0.9rem;
+    }
+
+    .network-actions {
+        flex-wrap: wrap;
+    }
+
+    .network-btn,
+    .network-btn-secondary {
+        min-height: 2.85rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .network-page .header-content {
+        padding: 0 1rem;
+    }
+
+    .network-actions {
+        width: 100%;
+    }
+
+    .network-btn {
+        flex: 1;
+    }
+}
