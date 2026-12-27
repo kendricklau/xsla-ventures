@@ -7,11 +7,15 @@
     color: #000;
 }
 
+.network-form {
+    width: 100%;
+    max-width: 640px;
+}
+
 .network-progress {
-    position: sticky;
-    top: 0;
-    z-index: 200;
+    width: 100%;
     height: 3px;
+    margin: 0 0 1.75rem;
     background: rgba(0, 0, 0, 0.08);
 }
 
@@ -20,10 +24,6 @@
     width: 0%;
     background: #000;
     transition: width 0.35s ease;
-}
-
-.network-page .main-header {
-    padding-top: 1.15rem;
 }
 
 .network-main {
@@ -36,7 +36,6 @@
 
 .network-stage {
     width: 100%;
-    max-width: 640px;
     position: relative;
 }
 
@@ -305,6 +304,10 @@
 @media screen and (max-width: 768px) {
     .network-main {
         padding: 1rem 1rem 2.5rem;
+    }
+
+    .network-progress {
+        margin-bottom: 1.35rem;
     }
 
     .network-input {

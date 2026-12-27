@@ -58,10 +58,6 @@
     </script>
 </head>
 <body class="network-page">
-    <div class="network-progress" aria-hidden="true">
-        <div class="network-progress-fill" id="progressFill"></div>
-    </div>
-
     <header class="main-header">
         <div class="header-content">
             <div class="logo">
@@ -74,7 +70,12 @@
     </header>
 
     <main class="network-main">
-        <div class="network-stage" id="stage" aria-live="polite"></div>
+        <div class="network-form">
+            <div class="network-progress" aria-hidden="true">
+                <div class="network-progress-fill" id="progressFill"></div>
+            </div>
+            <div class="network-stage" id="stage" aria-live="polite"></div>
+        </div>
     </main>
 
     <noscript>
