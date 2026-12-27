@@ -6,9 +6,9 @@
     <meta name="description" content="Join the XSLA Ventures network.">
     <meta name="author" content="XSLA Ventures">
     <meta name="robots" content="index, follow">
-    
+
     <link rel="canonical" href="https://xsla-ventures.com/network.html">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://xsla-ventures.com/network.html">
@@ -20,13 +20,13 @@
     <meta property="og:image:alt" content="XSLA Ventures logo">
     <meta property="og:site_name" content="XSLA Ventures">
     <meta property="og:locale" content="en_US">
-    
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Join the Network | XSLA Ventures">
     <meta name="twitter:description" content="Join the XSLA Ventures network.">
     <meta name="twitter:image" content="https://xsla-ventures.com/images/xsla-ventures-og.png">
-    
+
     <!-- Additional Meta Tags -->
     <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,20 +34,20 @@
     <meta name="apple-mobile-web-app-title" content="XSLA Ventures">
     <meta name="application-name" content="XSLA Ventures">
     <meta name="msapplication-TileColor" content="#000000">
-    
+
     <title>Join the Network | XSLA Ventures</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./images/xsla-ventures-favicon.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./images/xsla-ventures-favicon.png">
     <link rel="shortcut icon" href="./images/xsla-ventures-favicon.png">
     <link rel="apple-touch-icon" href="./images/xsla-ventures-favicon.png">
-    
-    <!-- Preconnect for performance -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
+
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./network.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    
+
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-82EF0FX3T5"></script>
     <script>
@@ -56,49 +56,12 @@
         gtag('js', new Date());
         gtag('config', 'G-82EF0FX3T5');
     </script>
-    
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden;
-            position: fixed;
-            width: 100%;
-        }
-        
-        .form-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-            height: calc(100% - 90px);
-            margin-top: 1.25rem;
-            position: relative;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .form-container h1 {
-            margin: 0 0 1.25rem 0;
-            font-size: 2rem;
-            font-weight: 400;
-            text-align: center;
-        }
-        
-        #form-iframe {
-            width: 100%;
-            height: calc(100% - 3.5rem);
-            border: none;
-            background: white;
-            display: block;
-        }
-
-        .main-header {
-            position: relative;
-        }
-    </style>
 </head>
-<body>
+<body class="network-page">
+    <div class="network-progress" aria-hidden="true">
+        <div class="network-progress-fill" id="progressFill"></div>
+    </div>
+
     <header class="main-header">
         <div class="header-content">
             <div class="logo">
@@ -110,16 +73,17 @@
         </div>
     </header>
 
-    <main class="form-container">
-        <h1>Join the XSLA Ventures Network</h1>
-        <iframe id="form-iframe" 
-                src="https://docs.google.com/forms/d/e/1FAIpQLSelv7kxqWAIFSjcdKiSpOg-Bh-uGmpnftLTesG_y1OlFcYq7g/viewform?embedded=true" 
-                frameborder="0" 
-                marginheight="0" 
-                marginwidth="0"
-                title="XSLA Ventures Network Application Form">
-            Loading…
-        </iframe>
+    <main class="network-main">
+        <div class="network-stage" id="stage" aria-live="polite"></div>
     </main>
+
+    <noscript>
+        <p class="network-noscript">
+            JavaScript is required for this signup.
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSelv7kxqWAIFSjcdKiSpOg-Bh-uGmpnftLTesG_y1OlFcYq7g/viewform">Open the application form</a>.
+        </p>
+    </noscript>
+
+    <script src="./network.js"></script>
 </body>
-</html> 
+</html>
