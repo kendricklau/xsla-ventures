@@ -228,7 +228,6 @@
         var requiredMark = question.required ? ' <span class="network-required">*</span>' : '';
         var html =
             '<section class="network-card" id="networkCard">' +
-                '<p class="network-kicker"><span>' + step + '</span><span class="network-kicker-arrow">→</span><span>' + QUESTIONS.length + '</span></p>' +
                 '<h1 class="network-title">' + escapeHtml(question.title) + requiredMark + '</h1>';
 
         if (question.hint) html += '<p class="network-copy">' + escapeHtml(question.hint) + '</p>';
@@ -340,7 +339,7 @@
         answers[question.id] = value;
         setError('');
         refreshChoices(question);
-        if (fromClick) {
+        if (fromClick && step !== QUESTIONS.length) {
             window.setTimeout(function () {
                 if (currentQuestion() === question) goNext();
             }, 180);

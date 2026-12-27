@@ -91,11 +91,6 @@
     margin-bottom: 0.85rem;
 }
 
-.network-kicker-arrow {
-    font-size: 0.95rem;
-    line-height: 1;
-}
-
 .network-title {
     font-size: clamp(1.55rem, 4.4vw, 2.15rem);
     font-weight: 500;
